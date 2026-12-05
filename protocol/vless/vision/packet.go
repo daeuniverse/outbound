@@ -98,7 +98,7 @@ func (c *PacketConn) ReadFrom(p []byte) (n int, addr netip.AddrPort, err error) 
 	}
 	length := binary.BigEndian.Uint16(lengthBytes[:])
 
-	if length > uint16(len(p)) {
+	if int(length) > len(p) {
 		return 0, netip.AddrPort{}, fmt.Errorf("buffer too small")
 	}
 
